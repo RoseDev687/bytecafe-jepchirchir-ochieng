@@ -1,0 +1,450 @@
+/* Eugene Michael & Joseph Wachira */
+
+/* =====================================================================
+   The Byte Café – Team stylesheet
+   Team members (Driver / Navigator):
+     1. Eugene Michael   2. Joseph Wachira
+   Write your CSS in the sections below. Keep the comments!
+   Add a short comment above every rule explaining WHY you wrote it.
+   ===================================================================== */
+
+/* ---------- PART 4: Custom properties (colours, radius) ---------- */
+/* Centralize the café palette so colours can be updated consistently. */
+:root {
+  --brown: #6b3e26;
+  --brown-dark: #3f2416;
+  --cream: rgb(253 246 236);
+  --gold: hsl(42 86% 63%);
+  --text: #2e2925;
+  --radius: 10px;
+}
+
+/* ---------- PART 5: Box model reset ---------- */
+/* Include padding and borders in every element's declared dimensions. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ---------- PART 4: Typography & colour (body, headings, links) ---------- */
+/* Set readable default typography and the café's warm page colours. */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--cream);
+}
+
+/* Use the café brown and a serif face to give headings clear hierarchy. */
+h1,
+h2,
+h3 {
+  color: var(--brown);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+/* Center section headings and give them a consistent, readable size. */
+h2 {
+  margin-top: 0;
+  font-size: 2rem;
+  text-align: center;
+}
+
+/* Add a small gold accent beneath each section heading. */
+h2::after {
+  display: block;
+  width: 60px;
+  height: 4px;
+  margin: 0.5rem auto 0;
+  background-color: var(--gold);
+  content: "";
+}
+
+/* Keep food and logo images within their containing blocks. */
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Keep unvisited links consistent with the café palette. */
+a:link {
+  color: var(--brown);
+}
+
+/* Make visited links identifiable without disrupting the palette. */
+a:visited {
+  color: var(--brown-dark);
+}
+
+/* Give links a clear hover state. */
+a:hover {
+  color: var(--brown-dark);
+}
+
+/* Preserve an obvious keyboard focus indicator for links. */
+a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Provide a distinct active state while a link is being activated. */
+a:active {
+  color: var(--brown);
+}
+
+/* ---------- PART 7 & 9: Header (flexbox + sticky) ---------- */
+/* Keep the café identity and navigation visible above scrolling content. */
+.site-header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--brown);
+}
+
+/* Lay out the logo image and name as one aligned unit. */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Keep the logo link white in both its normal and visited states. */
+.logo:link,
+.logo:visited {
+  color: #fff;
+}
+
+/* ---------- PART 6 & 7: Navigation list ---------- */
+/* Remove list spacing and place the navigation links in a horizontal row. */
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Make navigation links readable against the brown header. */
+.nav-list a:link,
+.nav-list a:visited {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Highlight navigation links on hover without changing the layout. */
+.nav-list a:hover {
+  color: var(--brown-dark);
+  background-color: var(--gold);
+}
+
+/* ---------- Hero & comment buttons ---------- */
+/* Center the introduction and use a gradient to distinguish it from content. */
+.hero {
+  padding: 5rem 1.5rem;
+  background: linear-gradient(135deg, var(--cream), #f1dfc4);
+  text-align: center;
+}
+
+/* Limit hero text width and center the supporting message. */
+.hero .tagline {
+  max-width: 42rem;
+  margin: 0 auto 1.5rem;
+}
+
+/* Give action links button-like spacing and shape. */
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.2rem;
+  border: 0;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Use a strong contrast for primary actions. */
+.btn-primary,
+.btn-primary:link,
+.btn-primary:visited {
+  color: #fff;
+  background-color: var(--brown);
+}
+
+/* Make primary actions respond to pointer hover. */
+.btn-primary:hover {
+  color: #fff;
+  background-color: var(--brown-dark);
+}
+
+/* ---------- Main sections ---------- */
+/* Constrain the content width and provide comfortable section spacing. */
+main > section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+/* ---------- PART 8: Cards (grid) ---------- */
+/* Let the cards automatically reflow into as many readable columns as fit. */
+.card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ---------- PART 5 & 9: Card box model + badge ---------- */
+/* Give each card a stable badge anchor, clear border and soft elevation. */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  border: 1px solid #dfd4c7;
+  border-radius: var(--radius);
+  background-color: #fff;
+  box-shadow: 0 3px 10px rgb(63 36 22 / 10%);
+}
+
+/* Keep card images uniform so the card grid stays orderly. */
+.card img {
+  width: 100%;
+  height: 160px;
+  border-radius: calc(var(--radius) / 2);
+  object-fit: cover;
+}
+
+/* Keep card titles close to their images. */
+.card h3 {
+  margin-bottom: 0.5rem;
+}
+
+/* Anchor the price at the bottom of each flex card for aligned rows. */
+.card .price {
+  margin-top: auto;
+  margin-bottom: 0;
+  padding-top: 0.75rem;
+  color: var(--brown);
+  font-weight: 700;
+}
+
+/* Pin the new-item badge to its card and make it easy to notice. */
+.badge {
+  position: absolute;
+  top: -0.5rem;
+  right: -0.5rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  color: #fff;
+  background-color: #b83232;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  transform: rotate(8deg);
+}
+
+/* ---------- PART 6: Menu table ---------- */
+/* Use the full section width and avoid doubled cell borders. */
+.menu-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Make table cells comfortable to read and consistently aligned. */
+.menu-table th,
+.menu-table td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #dfd4c7;
+}
+
+/* Distinguish the table headings from the menu items. */
+.menu-table thead {
+  color: #fff;
+  background-color: var(--brown);
+}
+
+/* Add subtle alternating colour to menu data rows only. */
+.menu-table tbody tr:nth-child(even) {
+  background-color: #f5eadc;
+}
+
+/* Highlight a menu row while a reader points to it. */
+.menu-table tbody tr:hover {
+  background-color: #f0dfc5;
+}
+
+/* Emphasize item names and align prices for quick scanning. */
+.menu-table tbody td:first-child {
+  font-weight: 700;
+}
+
+/* Align numeric prices along their right edge. */
+.menu-table th:last-child,
+.menu-table td:last-child {
+  text-align: right;
+}
+
+/* Place the VAT note beneath the menu and distinguish it from the rows. */
+.menu-table caption {
+  padding-top: 0.75rem;
+  caption-side: bottom;
+  font-style: italic;
+}
+
+/* ---------- PART 6: Lists ---------- */
+/* Number events with Roman numerals to distinguish the ordered schedule. */
+.event-list {
+  list-style-type: upper-roman;
+}
+
+/* Make event markers match the café's heading colour. */
+.event-list li::marker {
+  color: var(--brown);
+  font-weight: 700;
+}
+
+/* Use compact square markers placed within the feature list. */
+.feature-list {
+  list-style-position: inside;
+  list-style-type: square;
+}
+
+/* Separate successive features without adding a line before the first. */
+.feature-list li + li {
+  padding-top: 0.5rem;
+  border-top: 1px dashed #c9b8a5;
+}
+
+/* ---------- PART 8: Booking form (grid) ---------- */
+/* Align form labels and controls in a centered, readable two-column layout. */
+.booking-form {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 0.75rem 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background-color: #fff;
+  box-shadow: 0 3px 12px rgb(63 36 22 / 10%);
+}
+
+/* Place labels in the first form column and align them toward their fields. */
+.booking-form label {
+  grid-column: 1 / 2;
+  align-self: center;
+  text-align: right;
+}
+
+/* Keep form controls in the second column and match the page typography. */
+.booking-form input,
+.booking-form textarea,
+.booking-form button {
+  grid-column: 2 / 3;
+  width: 100%;
+  font: inherit;
+}
+
+/* Give form fields consistent padding and borders. */
+.booking-form input,
+.booking-form textarea {
+  padding: 0.6rem;
+  border: 1px solid #bca995;
+  border-radius: calc(var(--radius) / 2);
+}
+
+/* Distinguish the email field with a subtle warm fill. */
+.booking-form input[type="email"] {
+  background-color: #fffaf3;
+}
+
+/* Make keyboard focus visible on every editable form field. */
+.booking-form input:focus,
+.booking-form textarea:focus {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Keep the submit button in the control column and left-align its label. */
+.booking-form button {
+  justify-self: start;
+  width: auto;
+}
+
+/* ---------- Footer ---------- */
+/* Visually close the page with a centered, high-contrast footer. */
+.site-footer {
+  padding: 1.5rem;
+  color: #fff;
+  background-color: var(--brown-dark);
+  text-align: center;
+}
+
+/* Remove unnecessary gaps between the footer's two lines. */
+.site-footer p {
+  margin: 0.25rem 0;
+}
+
+/* ---------- PART 10: Responsive design ---------- */
+/* Stack dense header and form layouts on narrow screens. */
+@media (max-width: 640px) {
+  /* Avoid a sticky header consuming space on a small viewport. */
+  .site-header {
+    position: static;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* Center and wrap navigation links when the available width is limited. */
+  .nav-list {
+    justify-content: center;
+  }
+
+  /* Reduce the hero's vertical space on phones. */
+  .hero {
+    padding: 3rem 1rem;
+  }
+
+  /* Use one form column and left-aligned labels on narrow screens. */
+  .booking-form {
+    grid-template-columns: 1fr;
+  }
+
+  /* Let every label span the single column and align it with the fields. */
+  .booking-form label {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+
+  /* Let controls occupy the full single-column form width. */
+  .booking-form input,
+  .booking-form textarea,
+  .booking-form button {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  /* Hide the menu description column to prevent horizontal overflow. */
+  .menu-table th:nth-child(2),
+  .menu-table td:nth-child(2) {
+    display: none;
+  }
+}
