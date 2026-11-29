@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- i moved the charset meta above the title so the browser knows the page encoding first -->
+  <!-- Moved the charset meta above the title so the browser knows the page encoding first -->
   <meta charset="UTF-8">
-  <!-- i added this viewport meta tag — the original <head> had none, so the page wouldn't scale right on phones/tablets -->
+  <!-- Added this viewport meta tag — the original <head> had none, so the page wouldn't scale right on phones/tablets -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Part 11 – Debug Clinic</title>
   <!--
@@ -21,23 +21,23 @@
   -->
   <style>
     body {
-      /* i added the missing semicolon after font-family — without it the background rule never applied */
+      /* Added the missing semicolon after font-family — without it the background rule never applied */
       font-family: Arial, sans-serif;
       background-color: #f2f2f2;
     }
 
     h1 {
-      /* i changed 'colour' to 'color' — CSS uses American spelling, not British */
+      /* Changed 'colour' to 'color' — CSS uses American spelling, not British */
       color: darkblue;
     }
 
     h2 {
-      /* i removed the hyphen — it's 'uppercase', not 'upper-case' */
+      /* Removed the hyphen — it's 'uppercase', not 'upper-case' */
       text-transform: uppercase;
     }
 
     ul.books li::marker {
-      /* i changed 'ol' to 'ul' — the book list in the HTML is a <ul>, not an <ol> */
+      /* Changed 'ol' to 'ul' — the book list in the HTML is a <ul>, not an <ol> */
       content: "★ ";
       color: orange;
     }
@@ -50,7 +50,7 @@
     form {
       display: grid;
       grid-template-columns: 1fr 2fr;
-      /* i removed the space — it's '12px', not '12 px' */
+      /* Removed the space — it's '12px', not '12 px' */
       gap: 12px;
       max-width: 500px;
     }
@@ -66,12 +66,12 @@
     }
 
     button:hover {
-      /* i fixed the typo — it's ':hover', not ':hoover' */
+      /* Fixed the typo — it's ':hover', not ':hoover' */
       background-color: deepskyblue;
     }
 
     #contact {
-      /* i lowered the case — the id in the HTML is 'contact', not 'Contact' */
+      /* Lowered the case — the id in the HTML is 'contact', not 'Contact' */
       border: 1px solid #ccc;
       padding: 1rem;
     }
@@ -89,7 +89,7 @@
 
   <h2>Featured</h2>
   <div class="card">
-    <!-- i fixed the class name — it's 'card-title', not 'card-tittle' -->
+    <!-- Fixed the class name — it's 'card-title', not 'card-tittle' -->
     <h3 class="card-title">Learning Grid Layout</h3>
     <p>Two-dimensional layouts made simple.</p>
   </div>
@@ -99,7 +99,7 @@
     <label for="fullname">Name</label>
     <input id="fullname" type="text">
 
-    <!-- i changed 'for="mail"' to 'for="email"' so clicking the label focuses the email input -->
+    <!-- Changed 'for="mail"' to 'for="email"' so clicking the label focuses the email input -->
     <label for="email">Email</label>
     <input id="email" type="email">
 
